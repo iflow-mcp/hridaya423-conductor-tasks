@@ -11,15 +11,7 @@ declare const researchTopicSchemaObject: z.ZodObject<{
     topic: z.ZodString;
     taskId: z.ZodOptional<z.ZodString>;
     preferred_provider: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
-    topic: string;
-    taskId?: string | undefined;
-    preferred_provider?: string | undefined;
-}, {
-    topic: string;
-    taskId?: string | undefined;
-    preferred_provider?: string | undefined;
-}>;
+}, z.core.$strip>;
 export type ResearchTopicParams = z.infer<typeof researchTopicSchemaObject>;
 export declare function researchTopicHandler(taskManager: TaskManager, llmManager: LLMManager, params: ResearchTopicParams): Promise<ToolResultWithNextSteps>;
 export {};

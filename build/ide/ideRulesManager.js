@@ -72,15 +72,10 @@ export class IDERulesManager {
     }
     async readRuleTemplate(filename) {
         try {
-            // Try multiple possible locations for rule templates
             const possiblePaths = [
-                // Development/source location
                 path.resolve(__dirname, '..', '..', 'src', 'ide', 'rule_templates', filename),
-                // Build location (for npm installs)
                 path.resolve(__dirname, 'rule_templates', filename),
-                // Alternative build location
                 path.resolve(__dirname, '..', 'ide', 'rule_templates', filename),
-                // Fallback to current directory
                 path.resolve(process.cwd(), 'src', 'ide', 'rule_templates', filename)
             ];
             for (const templatePath of possiblePaths) {
@@ -89,9 +84,7 @@ export class IDERulesManager {
                     return await fsPromises.readFile(templatePath, 'utf8');
                 }
             }
-            // If no template found, log the attempted paths for debugging
             logger.error(`Rule template file not found: ${filename}. Attempted paths:`, possiblePaths);
-            // Return a more helpful error message
             return `# Rule template not found: ${filename}
 # 
 # This appears to be an installation issue. The rule template files are missing.
@@ -378,7 +371,6 @@ ${possiblePaths.map(p => `# - ${p}`).join('\n')}
             return null;
         return rulesForType.rules.find((rule) => rule.name === ruleName) || null;
     }
-    // Define conductor-tasks managed files for each IDE type
     getConductorManagedFiles(ideType) {
         switch (ideType) {
             case IDEType.CURSOR:
@@ -405,7 +397,6 @@ ${possiblePaths.map(p => `# - ${p}`).join('\n')}
                 return [];
         }
     }
-    // Remove only conductor-tasks managed files, preserve user files
     async removeConductorManagedFiles(ideType) {
         try {
             const rulesDir = this.getRulesDirectoryForIDE();
@@ -418,14 +409,12 @@ ${possiblePaths.map(p => `# - ${p}`).join('\n')}
                     logger.info(`Removed conductor-tasks managed file: ${filePath}`);
                 }
             }
-            // For ROO_CODE, also clean up empty directories that we created
             if (ideType === IDEType.ROO_CODE) {
                 const rooSubDirs = ['rules', 'rules-architect', 'rules-ask', 'rules-code', 'rules-debug', 'rules-test'];
                 for (const subDir of rooSubDirs) {
                     const dirPath = path.join(rulesDir, subDir);
                     if (fs.existsSync(dirPath)) {
                         const files = await fsPromises.readdir(dirPath);
-                        // Only remove if directory is empty or only contains conductor files
                         const nonConductorFiles = files.filter(f => !f.includes('conductor'));
                         if (nonConductorFiles.length === 0) {
                             await fsPromises.rmdir(dirPath);
@@ -448,17 +437,14 @@ ${possiblePaths.map(p => `# - ${p}`).join('\n')}
             if (this.ideType !== IDEType.AUTO) {
                 const rulesDir = this.getRulesDirectoryForIDE();
                 logger.info(`Rules directory for IDE ${this.ideType}: ${rulesDir}`);
-                // Instead of deleting entire directory, only remove conductor-tasks managed files
                 if (fs.existsSync(rulesDir)) {
                     await this.removeConductorManagedFiles(this.ideType);
                 }
-                // Ensure the rules directory exists
                 if (!fs.existsSync(rulesDir)) {
                     await fsPromises.mkdir(rulesDir, { recursive: true });
                 }
             }
             else {
-                // Handle AUTO mode - reset for all IDE types
                 for (const type of Object.values(IDEType)) {
                     if (type !== IDEType.AUTO && type !== IDEType.GENERIC) {
                         const originalIdeTypeForAutoLoop = this.ideType;
@@ -468,14 +454,12 @@ ${possiblePaths.map(p => `# - ${p}`).join('\n')}
                         if (fs.existsSync(rulesDir)) {
                             await this.removeConductorManagedFiles(type);
                         }
-                        // Ensure the rules directory exists
                         if (!fs.existsSync(rulesDir)) {
                             await fsPromises.mkdir(rulesDir, { recursive: true });
                         }
                     }
                 }
             }
-            // Create/update conductor-tasks rule files
             if (this.ideType === IDEType.AUTO) {
                 const originalType = this.ideType;
                 for (const type of Object.values(IDEType)) {
@@ -489,7 +473,6 @@ ${possiblePaths.map(p => `# - ${p}`).join('\n')}
             else {
                 await this.createDefaultRuleFiles();
             }
-            // Reload rules
             await this.loadRules(true);
             logger.info(`Successfully force reset rules for IDE type: ${this.ideType}`);
         }

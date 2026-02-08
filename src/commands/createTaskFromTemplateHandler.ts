@@ -6,7 +6,7 @@ import { checkTaskManagerInitialized } from "../core/checkInit.js";
 
 export const CreateTaskFromTemplateSchema = {
   templateName: z.string().describe("Name of the task template to use (without extension)"),
-  variables: z.record(z.string()).optional().describe("A JSON object of key-value pairs for template variable substitution. E.g., {\"TASK_NAME\": \"My New Feature\", \"COMPONENT_NAME\": \"AuthModule\"}"),
+  variables: z.record(z.string(), z.string()).optional().describe("A JSON object of key-value pairs for template variable substitution. E.g., {\"TASK_NAME\": \"My New Feature\", \"COMPONENT_NAME\": \"AuthModule\"}"),
   parentId: z.string().optional().describe("Optional ID of a parent task if this template creates a subtask.")
 };
 
@@ -24,7 +24,7 @@ export async function createTaskFromTemplateHandler(
     const { templateName, variables, parentId } = params;
     logger.info(`Creating task from template: "${templateName}"`, { variables, parentId });
 
-    const rootTaskId = await taskManager.createTaskFromTemplate(templateName, variables || {});
+    const rootTaskId = await taskManager.createTaskFromTemplate(templateName, (variables || {}) as Record<string, string>, parentId);
 
     if (!rootTaskId) {
       return {

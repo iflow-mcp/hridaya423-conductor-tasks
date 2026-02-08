@@ -10,15 +10,7 @@ declare const createTaskFromTemplateSchemaObject: z.ZodObject<{
     templateName: z.ZodString;
     variables: z.ZodOptional<z.ZodRecord<z.ZodString, z.ZodString>>;
     parentId: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
-    templateName: string;
-    variables?: Record<string, string> | undefined;
-    parentId?: string | undefined;
-}, {
-    templateName: string;
-    variables?: Record<string, string> | undefined;
-    parentId?: string | undefined;
-}>;
+}, z.core.$strip>;
 export type CreateTaskFromTemplateParams = z.infer<typeof createTaskFromTemplateSchemaObject>;
 export declare function createTaskFromTemplateHandler(taskManager: TaskManager, params: CreateTaskFromTemplateParams): Promise<ToolResultWithNextSteps>;
 export {};

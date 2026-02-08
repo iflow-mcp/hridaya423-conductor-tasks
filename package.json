@@ -1,11 +1,11 @@
 {
-  "name": "conductor-tasks",
+  "name": "@iflow-mcp/hridaya423-conductor-tasks",
   "version": "0.2.4",
   "description": "Task Manager for AI Development",
   "main": "./build/index.js",
   "type": "module",
   "bin": {
-    "conductor-tasks": "./build/index.js"
+    "iflow-mcp-hridaya423-conductor-tasks": "./build/index.js"
   },
   "scripts": {
     "start": "node ./build/index.js --serve-mcp",

@@ -6,11 +6,7 @@ export declare const GetTaskTemplateSchema: {
 };
 declare const getTaskTemplateSchemaObject: z.ZodObject<{
     templateName: z.ZodString;
-}, "strip", z.ZodTypeAny, {
-    templateName: string;
-}, {
-    templateName: string;
-}>;
+}, z.core.$strip>;
 export type GetTaskTemplateParams = z.infer<typeof getTaskTemplateSchemaObject>;
 export declare function getTaskTemplateHandler(taskManager: TaskManager, params: GetTaskTemplateParams): Promise<ToolResultWithNextSteps>;
 export {};

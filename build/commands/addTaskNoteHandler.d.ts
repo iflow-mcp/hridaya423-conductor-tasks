@@ -5,6 +5,11 @@ export declare const AddTaskNoteSchema: {
     taskId: z.ZodString;
     content: z.ZodString;
     author: z.ZodString;
-    type: z.ZodEnum<["progress", "comment", "blocker", "solution"]>;
+    type: z.ZodEnum<{
+        progress: "progress";
+        comment: "comment";
+        blocker: "blocker";
+        solution: "solution";
+    }>;
 };
 export declare function addTaskNoteHandler(taskManager: TaskManager, params: z.infer<z.ZodObject<typeof AddTaskNoteSchema>>): Promise<ToolResultWithNextSteps>;

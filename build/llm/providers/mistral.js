@@ -153,9 +153,9 @@ export class MistralClient {
                 const responseUsage = response.usage;
                 const usage = responseUsage
                     ? {
-                        promptTokens: responseUsage.promptTokens,
-                        completionTokens: responseUsage.completionTokens,
-                        totalTokens: responseUsage.totalTokens,
+                        promptTokens: responseUsage.promptTokens || 0,
+                        completionTokens: responseUsage.completionTokens || 0,
+                        totalTokens: responseUsage.totalTokens || 0,
                     }
                     : null;
                 return {

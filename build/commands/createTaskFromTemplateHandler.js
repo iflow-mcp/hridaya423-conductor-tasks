@@ -3,7 +3,7 @@ import logger from "../core/logger.js";
 import { checkTaskManagerInitialized } from "../core/checkInit.js";
 export const CreateTaskFromTemplateSchema = {
     templateName: z.string().describe("Name of the task template to use (without extension)"),
-    variables: z.record(z.string()).optional().describe("A JSON object of key-value pairs for template variable substitution. E.g., {\"TASK_NAME\": \"My New Feature\", \"COMPONENT_NAME\": \"AuthModule\"}"),
+    variables: z.record(z.string(), z.string()).optional().describe("A JSON object of key-value pairs for template variable substitution. E.g., {\"TASK_NAME\": \"My New Feature\", \"COMPONENT_NAME\": \"AuthModule\"}"),
     parentId: z.string().optional().describe("Optional ID of a parent task if this template creates a subtask.")
 };
 const createTaskFromTemplateSchemaObject = z.object(CreateTaskFromTemplateSchema);
@@ -14,7 +14,7 @@ export async function createTaskFromTemplateHandler(taskManager, params) {
     try {
         const { templateName, variables, parentId } = params;
         logger.info(`Creating task from template: "${templateName}"`, { variables, parentId });
-        const rootTaskId = await taskManager.createTaskFromTemplate(templateName, variables || {});
+        const rootTaskId = await taskManager.createTaskFromTemplate(templateName, (variables || {}), parentId);
         if (!rootTaskId) {
             return {
                 content: [{ type: "text", text: `Error: Failed to create task(s) from template "${templateName}". Template might be missing or invalid.` }],

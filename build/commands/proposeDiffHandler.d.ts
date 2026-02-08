@@ -12,17 +12,7 @@ declare const proposeDiffSchemaObject: z.ZodObject<{
     diffContent: z.ZodString;
     originalHash: z.ZodOptional<z.ZodString>;
     description: z.ZodOptional<z.ZodString>;
-}, "strip", z.ZodTypeAny, {
-    filePath: string;
-    diffContent: string;
-    description?: string | undefined;
-    originalHash?: string | undefined;
-}, {
-    filePath: string;
-    diffContent: string;
-    description?: string | undefined;
-    originalHash?: string | undefined;
-}>;
+}, z.core.$strip>;
 export type ProposeDiffParams = z.infer<typeof proposeDiffSchemaObject>;
 export declare function proposeDiffHandler(taskManager: TaskManager, params: ProposeDiffParams): Promise<ToolResultWithNextSteps>;
 export {};

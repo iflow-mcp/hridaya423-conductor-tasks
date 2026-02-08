@@ -12,17 +12,7 @@ declare const generateDiffSchemaObject: z.ZodObject<{
     changeDescription: z.ZodString;
     startLine: z.ZodOptional<z.ZodNumber>;
     endLine: z.ZodOptional<z.ZodNumber>;
-}, "strip", z.ZodTypeAny, {
-    filePath: string;
-    changeDescription: string;
-    startLine?: number | undefined;
-    endLine?: number | undefined;
-}, {
-    filePath: string;
-    changeDescription: string;
-    startLine?: number | undefined;
-    endLine?: number | undefined;
-}>;
+}, z.core.$strip>;
 export type GenerateDiffParams = z.infer<typeof generateDiffSchemaObject>;
 export declare function generateDiffHandler(taskManager: TaskManager, params: GenerateDiffParams): Promise<ToolResultWithNextSteps>;
 export {};
